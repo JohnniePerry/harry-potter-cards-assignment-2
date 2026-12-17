@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --archive-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.grain-title {
+  color: #E4BB70;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@supports (background-clip: text) {
+  .grain-title {
+    background-image:
+      linear-gradient(rgb(228 187 112 / 0.25), rgb(228 187 112 / 0.25)),
+      var(--archive-noise);
+    background-color: #E4BB70;
+    background-blend-mode: normal, soft-light;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #6D4E25)
+      drop-shadow(0 5px 6px rgb(0 0 0 / 0.55));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.archive-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.archive-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--archive-noise);
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
 }
