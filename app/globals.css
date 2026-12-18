@@ -4,6 +4,7 @@
   --archive-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
 }
 
+/* Textured gold headings */
 .grain-title {
   color: #E4BB70;
 }
@@ -22,6 +23,7 @@
   }
 }
 
+/* Grain for header buttons and sidebar links */
 .archive-grain {
   position: relative;
   isolation: isolate;
@@ -35,6 +37,28 @@
   border-radius: inherit;
   pointer-events: none;
   background-image: var(--archive-noise);
+  background-repeat: repeat;
   mix-blend-mode: soft-light;
   opacity: 0.75;
+}
+
+/* Stronger grain across both halves of each character card */
+.card-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--archive-noise);
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  filter: contrast(1.6);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
 }

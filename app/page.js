@@ -1,7 +1,15 @@
-import { Irish_Grover } from "next/font/google";
+import { Goblin_One, Irish_Grover } from "next/font/google";
 import Sidebar from "../components/Sidebar";
+import CardList from "../components/CardList";
+
+export const dynamic = "force-dynamic";
 
 const irishGrover = Irish_Grover({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const goblinOne = Goblin_One({
   weight: "400",
   subsets: ["latin"],
 });
@@ -15,10 +23,10 @@ export default function Home() {
       <Sidebar />
 
       <main className="min-w-0 px-5 py-10 sm:px-8 sm:py-14">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1440px]">
           <div className="mb-10 text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em]">
-              The Wizarding World
+              The Wizarding World of Harry Potter
             </p>
 
             <h1
@@ -36,18 +44,15 @@ export default function Home() {
           <section
             id="character-collection"
             aria-labelledby="collection-title"
-            className="archive-grain rounded-xl border border-[#E4BB70] bg-[#E7DDC8] p-5 text-[#241C17] shadow-lg sm:p-8"
           >
-            <h2 id="collection-title" className="font-serif text-2xl font-bold">
+            <h2
+              id="collection-title"
+              className={`${goblinOne.className} grain-title mb-4 text-xl sm:text-2xl`}
+            >
               Character Collection
             </h2>
 
-            <div className="mt-5 grid min-h-56 place-items-center rounded-lg border-2 border-dashed border-[#E4BB70] bg-[#F6EDDC] px-5 py-10 text-center">
-              <p className="max-w-md">
-                Harry Potter character cards will be displayed here in
-                Assignment 2.
-              </p>
-            </div>
+            <CardList />
           </section>
         </div>
       </main>
